@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+results/
+inputs/
+.venv-annotation/
+/dist/
+/paper_tdsc/main.pdf
+/paper_tdsc/supplement.pdf
+
+# Internal drafting, review and submission material, kept locally
+/docs/PLAN.md
+/docs/DRAFT_REVIEW_AND_LITERATURE_COMPARISON_*.md
+/docs/LITERATURE_MATRIX_*.csv
+/docs/REVISION_AND_IMPROVEMENT_PLAN_*.md
+/docs/SECURITY_VENUE_LITERATURE_REVIEW_*.md
+/docs/review_*/
+/output/
+/paper/draft/
+/paper_tdsc/COVER_LETTER*.md
+
+# Manuscript sources, kept locally and outside this repository
+/paper
+/paper_tdsc

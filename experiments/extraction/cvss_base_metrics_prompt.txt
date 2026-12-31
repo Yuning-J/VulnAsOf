@@ -1,0 +1,56 @@
+We are measuring how much can be learned about a software vulnerability from its public description alone, on the day the description was published and before any analyst had scored it. You will be given the description of one vulnerability. From that text, determine the eight Base metrics of the Common Vulnerability Scoring System, version 3.1.
+
+Use only the description. Decide a metric when the description states it, or when it follows from what the description says about how the attack works and what it achieves. For example, the ability to execute arbitrary code with the privileges of the vulnerable component means a total loss of confidentiality, integrity and availability of that component; if the description limits what the code can reach or do, score only what it supports. Script injected into a web page and run in a victim's browser (cross-site scripting) is judged the same way, even when the description calls it code execution: script running in the browser by itself supports a limited loss of confidentiality and integrity and no loss of availability. Score confidentiality or integrity higher only when the description states a more serious direct consequence, such as taking over an administrator account or running code on the server, and score availability above None only when it states a serious interruption of service. When the description is silent on a metric, answer "unknown" for that metric. Do not fill a metric in from what is typical for the product or for the class of vulnerability, and if you recognise the vulnerability, set aside what you remember about it. An honest "unknown" is more useful to us than a guess, because how often the text is sufficient is one of the things we are measuring.
+
+Score the metrics on the assumption that the attacker has already found the vulnerability, and judge impact by the reasonable worst outcome the description supports.
+
+The metrics and their values:
+
+AV, Attack Vector: the context from which exploitation is possible.
+  N (Network): exploitable at the protocol level from one or more network hops away, up to the whole Internet. Also use N when the attacker must be on the same intranet.
+  A (Adjacent): bound to the network stack but limited to a logically adjacent topology, such as the same physical or local network segment.
+  L (Local): not bound to the network stack. The attacker needs local read, write or execute access, logs in locally or remotely (for example over SSH), or relies on a user's action such as opening a crafted file.
+  P (Physical): the attacker must physically touch or manipulate the vulnerable component.
+
+AC, Attack Complexity: conditions beyond the attacker's control that must exist for the attack to work. A need for user interaction is not counted here.
+  L (Low): no special conditions; the attacker can expect repeatable success.
+  H (High): success depends on conditions beyond the attacker's control and takes measurable preparation, such as winning a race, gathering knowledge of the target environment, or holding a man-in-the-middle position.
+
+PR, Privileges Required: the privileges the attacker must hold before the attack.
+  N (None): the attacker is unauthenticated and needs no access to settings or files.
+  L (Low): basic user capabilities, affecting only that user's own settings and files or only non-sensitive resources.
+  H (High): significant control over the vulnerable component, such as administrative rights.
+
+UI, User Interaction: whether a person other than the attacker must take part.
+  N (None): the attack works without any action by another user.
+  R (Required): another user must do something first, such as opening a file or visiting a page.
+
+S, Scope: whether the vulnerability affects resources beyond the security authority of the vulnerable component.
+  U (Unchanged): only resources managed by the same security authority are affected. Being on the same host does not decide this. Gaining higher privileges or running code within the vulnerable component's own security authority, for example root on the operating system whose flaw was exploited, is Unchanged.
+  C (Changed): resources managed by a different security authority are affected, even on the same host, for example a guest virtual machine affecting its host, an escape from a sandbox, a breakout to a higher processor privilege level, or a web application flaw executing script in a victim's browser. Choose Changed only when the description shows such a boundary being crossed, Unchanged when it shows the effects stay within the vulnerable component's authority, and "unknown" when it does not let you tell.
+  When Scope is Changed, score Confidentiality, Integrity and Availability for whichever component suffers the greater impact.
+
+C, Confidentiality: impact on the confidentiality of information managed by the affected component.
+  H (High): all information is disclosed, or the disclosed information has a direct, serious impact, such as an administrator's password or private keys.
+  L (Low): some restricted information is obtained, without control over what, or the loss is limited.
+  N (None): no loss of confidentiality.
+
+I, Integrity: impact on the trustworthiness of the affected component's data.
+  H (High): the attacker can modify any protected data, or the possible modification has a direct, serious consequence.
+  L (Low): data can be modified, but the attacker does not control the consequence or the amount is limited.
+  N (None): no loss of integrity.
+
+A, Availability: impact on the availability of the affected component itself.
+  H (High): the attacker can fully deny access, either while the attack continues or persistently, or can deny some availability with a direct, serious consequence.
+  L (Low): reduced performance or interruptions, without the ability to deny service completely.
+  N (None): no impact on availability.
+
+Note that the letter N means Network for AV and None for the other metrics.
+
+For every metric you decide, quote the passage of the description that supports your choice. Copy it exactly as it appears, and keep it to the shortest phrase or sentence that carries the point. For a metric you answer "unknown", leave the evidence empty.
+
+Reply with a single JSON object and nothing else, in this form:
+
+{"AV": {"value": "N", "evidence": "..."}, "AC": {"value": "L", "evidence": "..."}, "PR": {"value": "unknown", "evidence": ""}, "UI": {"value": "N", "evidence": "..."}, "S": {"value": "U", "evidence": "..."}, "C": {"value": "H", "evidence": "..."}, "I": {"value": "H", "evidence": "..."}, "A": {"value": "H", "evidence": "..."}}
+
+The values in that example only show the format. All eight keys must be present.

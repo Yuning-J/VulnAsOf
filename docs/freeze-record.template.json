@@ -1,0 +1,142 @@
+{
+  "freeze_day": null,
+  "freeze_time_utc": null,
+  "code_commit": null,
+  "code_sha256": {},
+  "versions": {
+    "interpreter": null,
+    "python": null,
+    "packages": {
+      "cvss": null,
+      "numpy": null,
+      "pandas": null
+    }
+  },
+  "parameters": {
+    "capacity_fraction": 0.15,
+    "inflow_window_days": 28,
+    "followup_days": 60,
+    "analysis_day_rule": {
+      "target": 50,
+      "minimum_days": 120,
+      "maximum_days": 240,
+      "count_every_days": 1,
+      "day_zero": "first_enrolment_day"
+    },
+    "replay_start_day": "2021-04-14",
+    "primary_design": "continuous",
+    "sensitivity_design": "warmup",
+    "sensitivity_tests": false,
+    "warmup_days": 56,
+    "two_tier": {
+      "age_days": 3,
+      "severity": 9.0
+    },
+    "random_seeds": [
+      20261122,
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127,
+      20261128,
+      20261129,
+      20261130,
+      20261131,
+      20261132,
+      20261133,
+      20261134,
+      20261135,
+      20261136,
+      20261137,
+      20261138,
+      20261139,
+      20261140,
+      20261141
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261122,
+    "bootstrap_unit": "week",
+    "kev_first": true,
+    "kev_ties": "Two-tier",
+    "include_public_rejected": true,
+    "snapshot_scores": "analysis_day_close",
+    "history_first_day": "2021-04-01",
+    "missing_epss_days": [
+      "2021-04-22",
+      "2021-04-23",
+      "2021-04-24",
+      "2021-04-25",
+      "2021-04-26",
+      "2021-06-07",
+      "2021-06-18",
+      "2022-07-14",
+      "2024-12-01"
+    ]
+  },
+  "policies": [
+    "Random",
+    "FIFO",
+    "Newest-first",
+    "EPSS",
+    "LEV",
+    "SSVC",
+    "SSVC-then-EPSS",
+    "CVSS-NIST",
+    "CVSS-CNA",
+    "CVSS-CISA-ADP",
+    "CVSS-any",
+    "Snapshot-NIST",
+    "Snapshot-CNA",
+    "Snapshot-any",
+    "Two-tier",
+    "Fixed-quota-0",
+    "Fixed-quota-10",
+    "Fixed-quota-20",
+    "Fixed-quota-30",
+    "Fixed-quota-40",
+    "Fixed-quota-50",
+    "Fixed-quota-60",
+    "Fixed-quota-70",
+    "Fixed-quota-80",
+    "Fixed-quota-90",
+    "Fixed-quota-100"
+  ],
+  "contrasts": [
+    [
+      "Snapshot-NIST",
+      "CVSS-NIST",
+      "coverage"
+    ],
+    [
+      "Two-tier",
+      "EPSS",
+      "coverage"
+    ],
+    [
+      "Two-tier",
+      "CVSS-any",
+      "coverage"
+    ]
+  ],
+  "input_sources": {
+    "nvd-feeds": {
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{YEAR|modified}.json.gz",
+      "fetch_command": ".venv/bin/python -m experiments.replay.fetch_inputs --output INPUT_DIRECTORY --start REPLAY_FIRST_DAY --end ANALYSIS_DAY --latest-allowed-day RETRIEVAL_DAY --sources nvd-feeds"
+    },
+    "nvd-history": {
+      "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0",
+      "fetch_command": ".venv/bin/python -m experiments.replay.fetch_inputs --output INPUT_DIRECTORY --start 2021-04-01 --end ANALYSIS_DAY --latest-allowed-day RETRIEVAL_DAY --sources nvd-history"
+    },
+    "epss": {
+      "url": "https://epss.empiricalsecurity.com/epss_scores-{DAY}.csv.gz",
+      "fetch_command": ".venv/bin/python -m experiments.replay.fetch_inputs --output INPUT_DIRECTORY --start REPLAY_FIRST_DAY --end ANALYSIS_DAY --latest-allowed-day RETRIEVAL_DAY --sources epss"
+    },
+    "kev": {
+      "url": "https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
+      "fetch_command": ".venv/bin/python -m experiments.replay.fetch_inputs --output INPUT_DIRECTORY --start REPLAY_FIRST_DAY --end ANALYSIS_DAY --latest-allowed-day RETRIEVAL_DAY --sources kev"
+    }
+  },
+  "first_enrolment_day": null,
+  "protocol_sha256": null
+}
